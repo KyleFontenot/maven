@@ -1,0 +1,101 @@
+{
+  "name": "maven",
+  "version": "0.1.0",
+  "description": "A production-ready, build-time CSS framework combining Master CSS syntax with Open Props and Attuned Props integration",
+  "keywords": [
+    "css",
+    "css-framework",
+    "utility-css",
+    "open-props",
+    "attuned-props",
+    "build-time",
+    "vite-plugin",
+    "master-css",
+    "design-tokens",
+    "dark-mode",
+    "sveltekit",
+    "react",
+    "vue"
+  ],
+  "author": "Kyle Fontenot",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/KyleFontenot/maven.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KyleFontenot/maven/issues"
+  },
+  "homepage": "https://github.com/KyleFontenot/maven#readme",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "output": {
+    "exports": "named"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./vite": {
+      "types": "./dist/vite/plugin.d.ts",
+      "import": "./dist/vite/plugin.js",
+      "require": "./dist/vite/plugin.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:coverage": "vitest --coverage",
+    "test:ui": "vitest --ui",
+    "typecheck": "tsc --noEmit",
+    "generate:tokens": "tsx scripts/generate-open-props.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "open-props": "^1.7.16",
+    "lightningcss": "^1.24.0",
+    "chokidar": "^3.6.0",
+    "fast-glob": "^3.3.2",
+    "picocolors": "^1.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@vitest/coverage-v8": "^1.4.0",
+    "@vitest/ui": "^1.4.0",
+    "tsup": "^8.0.0",
+    "tsx": "^4.7.0",
+    "typescript": "^5.4.0",
+    "vite": "^5.1.0",
+    "vitest": "^1.4.0",
+    "zod": "^3.22.0"
+  },
+  "peerDependencies": {
+    "vite": "^5.0.0",
+    "open-props": "^1.7.0",
+    "attuned-props": "^0.1.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    },
+    "open-props": {
+      "optional": true
+    },
+    "attuned-props": {
+      "optional": true
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
